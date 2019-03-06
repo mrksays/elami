@@ -12,8 +12,9 @@ class RolesTableSeeder extends Seeder
      */
     public function run()
     {
-    	Role::create(['name' => 'admin']);
-        Role::create(['name' => 'superadmin']);
-        Role::create(['name' => 'subadmin']);
+    	Role::create(['name' => 'super_admin']);
+        Role::create(['name' => 'sub_admin']);
+        Role::create(['name' => 'school_admin']);
+        Role::create(['name' => 'user']);
     }
 }

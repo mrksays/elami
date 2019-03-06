@@ -27,7 +27,7 @@ class LoginController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/home';
+    protected $redirectTo = '/';
 
     /**
      * Create a new controller instance.
@@ -64,7 +64,14 @@ class LoginController extends Controller
 
         $authUser = $this->findOrCreateUser($user, $provider);
         Auth::login($authUser, true);
-        return redirect($this->redirectTo);
+        if (\Auth::user()->hasAnyRole(['super_admin','sub_admin'])) {
+            return redirect("/admin");
+            // or return route('routename');
+        }else if (\Auth::user()->hasRole('school_admin')) {
+            return redirect("/dashboard");
+        }
+
+        return redirect("/");
     }
 
     /**
@@ -80,12 +87,29 @@ class LoginController extends Controller
         if ($authUser) {
             return $authUser;
         }
-        return User::create([
+
+        $role=session()->get('role','user');       
+        $user= User::create([
             'name'     => $user->name,
             'email'    => $user->email,
             'provider' => $provider,
             'provider_id' => $user->id
         ]);
+        $user->assignRole($role);
+        return $user;
+    }
+
+    public function redirectPath()
+    {
+        if (\Auth::user()->hasAnyRole(['super_admin','sub_admin'])) {
+            return "/admin";
+            // or return route('routename');
+        }else if (\Auth::user()->hasRole('school_admin')) {
+            return "/dashboard";
+        }
+
+        return "/";
+        // or return route('routename');
     }
 
 }
