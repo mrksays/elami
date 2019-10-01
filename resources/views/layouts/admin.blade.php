@@ -34,7 +34,23 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav mr-auto">
-
+                        @auth
+                         <li class="nav-item {{\Request::route()->getName()=='admin.users.index'?'active':''}}">
+                            <a class="nav-link" href="{{ route('admin.users.index') }}">{{ __('Users') }}</a>
+                        </li>
+                         <li class="nav-item {{\Request::route()->getName()=='admin.schoolcategory.index'?'active':''}}">
+                            <a class="nav-link" href="{{ route('admin.schoolcategory.index') }}">{{ __('School Category') }}</a>
+                        </li>
+                        <li class="nav-item {{\Request::route()->getName()=='admin.schools.index'?'active':''}}">
+                            <a class="nav-link" href="{{ route('admin.schools.index') }}">{{ __('School List') }}</a>
+                        </li>
+                        <li class="nav-item {{\Request::route()->getName()=='admin.amenities.index'?'active':''}}">
+                            <a class="nav-link" href="{{ route('admin.amenities.index') }}">{{ __('Amenities/Facilities') }}</a>
+                        </li>
+                         <li class="nav-item {{\Request::route()->getName()=='admin.extras.index'?'active':''}}">
+                            <a class="nav-link" href="{{ route('admin.extras.index') }}">{{ __('Extras') }}</a>
+                        </li>
+                        @endauth
                     </ul>
 
                     <!-- Right Side Of Navbar -->

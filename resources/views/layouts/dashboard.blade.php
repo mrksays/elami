@@ -11,7 +11,9 @@
 
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
-    <script src="{{ asset('js/dashboard.js') }}" defer></script>
+    <script src="{{ asset('js/dashboard.js') }}" ></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key={{env('GOOGLE_MAPS_API_KEY')}}&libraries=places&callback=initAutocomplete"></script>
+    
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet" type="text/css">
@@ -34,19 +36,19 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav mr-auto">
-                            <li class="nav-item">
+                            <li class="nav-item {{\Request::route()->getName()=='dashboard.school.index'?'active':''}}">
                                 <a class="nav-link" href="{{ route('dashboard.school.index') }}">{{ __('List Your School') }}</a>
                             </li>
 
-                            <li class="nav-item">
+                            <li class="nav-item {{\Request::route()->getName()=='dashboard.stats.index'?'active':''}}">
                                 <a class="nav-link" href="{{ route('dashboard.stats.index') }}">{{ __('Stats') }}</a>
                             </li>
 
-                            <li class="nav-item">
+                            <li class="nav-item {{\Request::route()->getName()=='dashboard.courses.index'?'active':''}}">
                                 <a class="nav-link" href="{{ route('dashboard.courses.index') }}">{{ __('My Courses') }}</a>
                             </li>
 
-                            <li class="nav-item">
+                            <li class="nav-item {{\Request::route()->getName()=='dashboard.payment.index'?'active':''}}">
                                 <a class="nav-link" href="{{ route('dashboard.payment.index') }}">{{ __('Manage Payment') }}</a>
                             </li>
                     </ul>

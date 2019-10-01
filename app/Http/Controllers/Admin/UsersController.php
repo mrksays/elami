@@ -8,7 +8,7 @@ use App\User;
 class UsersController extends Controller
 {
     public function index(){
-        $users=User::role(['sub_admin'])->orderBy('id','desc')->paginate(20);        
+        $users=User::role(['sub_admin','school_admin','user'])->orderBy('id','desc')->paginate(20);        
         return view('admin.users.index',['users'=>$users]);
     }
     public function  create(){

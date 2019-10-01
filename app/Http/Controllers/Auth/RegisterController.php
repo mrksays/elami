@@ -50,18 +50,15 @@ class RegisterController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function showRegistrationForm(Request $request)
-    {
-    
-        session()->put('role', 'user');
-
-        if($request->has('t')){            
-            //\Session::set('role', 'school_admin');
-            session()->put('role', 'school_admin');
-        }
-
+    {    
+        session()->put('role', 'user');      
         return view('auth.register');
     }
 
+    public function registerschhol(Request $request){       
+        session()->put('role', 'school_admin');        
+        return view('auth.register');
+    }
     /**
      * Get a validator for an incoming registration request.
      *

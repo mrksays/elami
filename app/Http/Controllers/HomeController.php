@@ -28,17 +28,35 @@ class HomeController extends Controller
 
      public function test(){
 
-        $params=['to'=>'hakimullah.thumbsol@gmail.com','subject'=>"Registration Success"];
-        $user=\App\User::first();
-                  
-        Mail::send('emails.register', ['user'=>$user], function ($message) use ($params) {
-            $message->from('mail@acrosst2d.com', $params['subject']);
-            $message->subject($params['subject']);
-            $message->to($params['to']);
-            //->cc('bar@example.com');
-        });
-        die('mail sent');
+       return view('test');
         
     }
+    public function schoolRegister(){
 
+        return view('schoolregister');
+
+    }
+    public function studentRegister(){
+
+        return view('studentregister');
+
+    }
+    public function CourseProfile(){
+        return view('courseprofile');
+    }
+    public function schoolprofile(){
+        return view('schoolprofile');
+    }
+    public function schools(){
+        return view('schools');
+    }
+    public function schoolslist(){
+        return view('schoolslist');
+    }
+    public function courseslist(){
+        return view('courseslist');
+    }
+    public function contactus(){
+        return view('contactus');
+    }
 }
